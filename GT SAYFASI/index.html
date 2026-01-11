@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONO ARCHIVE | Art & Design Museum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Önce Fontları Tanıtıyoruz */
+
+/* Başlıklar için Space Grotesk (Zaten vardı) */
+/* (Google Fonts linkin HTML'de ekli olduğu için buraya @font-face yazmana gerek yok) */
+
+/* İçerik için LOOS EXTRAWIDE (Dosya ismini kontrol et!) */
+@font-face {
+    font-family: 'LoosWide'; /* Fonta bir isim verdik */
+    /* Aşağıdaki 'Loos-Extrawide.ttf' kısmı senin klasöründeki dosya adıyla AYNI olmalı */
+    src: url('loos-extra-wide-regular.otf') format('truetype'); 
+}
+
+/* 2. Genel Gövde Ayarları (Burada Loos kullanıyoruz) */
+body {
+    font-family: 'LoosWide', sans-serif; /* Artık içerikler Loos oldu */
+    background: var(--bg-black);
+    color: var(--text-white);
+    
+    /* Loos zaten geniş bir font olduğu için letter-spacing'i çok abartmıyoruz */
+    letter-spacing: normal; 
+}
+
+/* 3. Başlıkları KORUYORUZ (Space Grotesk kalacaklar) */
+h1, h2, h3, h4, h5, h6, 
+.logo, 
+.section-title,
+.modal-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -2px; /* Başlıkların sıkı duruşunu koruyoruz */
+    font-weight: 700;
+}
+        :root {
+            --bg-black: #000000;
+            --bg-light: #F2F2F0;
+            --text-white: #ffffff;
+            --text-black: #000000;
+            --text-gray: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-black);
+            color: var(--text-white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+            font-family: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 60px;
+            background: rgba(0,0,0,0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+    /* Eski font özellikleri iptal edildi */
+    /* font-size: 2rem; */
+    /* font-weight: 700; */
+    /* letter-spacing: -1px; */
+    
+    /* YENİ EKLENENLER: Logo için yükseklik belirleme */
+    display: block;
+    height: 50px; /* Logonuzun header'da ne kadar yüksek olmasını istiyorsanız burayı değiştirin */
+    width: auto; /* Genişlik otomatik ayarlansın */
+    
+    transition: transform 0.3s;
+}
+
+/* Logotaki resmin kapsayıcıya tam oturmasını sağlar */
+.logo img {
+    height: 100%;
+    width: auto;
+}
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: opacity 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background: #fff;
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 1;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-login {
+            background: #fff;
+            color: #000;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,255,255,0.3);
+        }
+
+        /* MODAL */
+        #login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('anasayfa.jpg') center/cover no-repeat;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        #login-modal.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            position: relative;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            color: #fff;
+            transform: translateY(50px);
+            transition: transform 0.5s;
+        }
+
+        #login-modal.open .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-logo {
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 60px;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));
+        }
+
+        .modal-logo img {
+            width: 120px;
+            height: auto;
+            margin: 0 auto;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));
+        }
+
+        .close-modal {
+    position: absolute;
+    /* Eski değer: top: -80px; idi */
+    top: 20px;  /* YENİ DEĞER: Bunu yaparak butonu kutunun içine, aşağıya indiriyoruz */
+    right: 20px; /* YENİ DEĞER: Sağ kenardan da biraz boşluk bırakarak daha estetik durmasını sağlıyoruz */
+    font-size: 2.5rem; /* İstersen boyutu biraz küçültebilirsin, 3.5rem çok büyük kalabilir */
+    font-weight: 100;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: all 0.3s;
+    z-index: 1001; /* Emin olmak için z-index ekleyebilirsin */
+}
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            opacity: 1;
+        }
+
+        .modal-content h2 {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 50px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            opacity: 0.9;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(255,255,255,0.7);
+            padding: 12px 0;
+            color: #fff;
+            font-size: 1.4rem;
+            outline: none;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-bottom-color: #fff;
+        }
+
+        .remember-me {
+            text-align: left;
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+        }
+
+        .modal-btn {
+            background: #fff;
+            color: #000;
+            width: 100%;
+            padding: 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn:hover {
+            background: #e6e6e6;
+            transform: scale(1.02);
+        }
+
+        .forgot-password {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: opacity 0.3s;
+        }
+
+        .forgot-password:hover {
+            opacity: 1;
+        }
+
+        /* HERO */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                        url('anasayfa.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 80px 60px;
+        }
+
+        #home h1 {
+            font-size: clamp(4rem, 11vw, 11rem);
+            font-weight: 700;
+            letter-spacing: -5px;
+            margin-bottom: 15px;
+            line-height: 0.85;
+            text-transform: uppercase;
+        }
+
+        #home p {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            font-weight: 300;
+            margin-left: 10px;
+            opacity: 0.9;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 140px 60px;
+        }
+
+        .section-title {
+            font-size: clamp(3.5rem, 6vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 60px;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        /* ABOUT */
+        #about {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .text-block {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            max-width: 1300px;
+            font-weight: 300;
+        }
+
+        .btn-outline {
+            border: 2px solid #fff;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* SERVICES */
+        .service-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 200px;
+            gap: 100px;
+        }
+
+        .service-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .service-img {
+            flex: 1.2;
+            height: 550px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: all 0.8s ease;
+        }
+
+        .service-row:hover .service-img img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .service-text {
+            flex: 0.8;
+        }
+
+        .service-row:nth-child(even) .service-text {
+            text-align: right;
+        }
+
+        .service-text h3 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            line-height: 0.95;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .service-text p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #bbb;
+        }
+
+        /* EXHIBITIONS */
+        #exhibitions {
+            background-color: var(--bg-light);
+            color: var(--text-black);
+            padding: 100px 60px;
+            min-height: 100vh;
+        }
+
+        #exhibitions .section-title {
+            color: var(--text-black);
+            margin-bottom: 80px;
+        }
+
+        .exhibition-slider {
+            position: relative;
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-container {
+            width: 100%;
+            position: relative;
+            min-height: 70vh;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 100px;
+            padding: 0 60px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: scale(0.95);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+            z-index: 5;
+            transform: scale(1);
+        }
+
+        .slide img.poster {
+            height: 70vh;
+            width: auto;
+            max-width: 450px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+
+        .slide-info {
+            text-align: right;
+            max-width: 700px;
+        }
+
+        .slide-info h2 {
+            font-size: 7rem;
+            line-height: 0.85;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: -3px;
+        }
+
+        .slide-info p {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .slide-info .date {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 1.3rem;
+            opacity: 0.7;
+            display: block;
+            margin-top: 30px;
+            font-weight: 400;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 6rem;
+            font-weight: 100;
+            z-index: 20;
+            padding: 0 30px;
+            opacity: 0.5;
+            transition: all 0.3s;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .nav-btn:hover {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 0;
+        }
+
+        .next {
+            right: 0;
+        }
+
+        #exhibitions .nav-btn {
+            color: var(--text-black);
+        }
+
+        /* BLOG */
+        #blog {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            padding: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+
+        .blog-header-static {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 100px 60px 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .blog-header-static h2 {
+            font-size: 5rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.8);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        #blog .slide {
+    padding: 0 60px 80px; /* Sağ-sol ve alt boşluklar */
+    
+    /* ESKİSİ: padding-top: 150px; ve justify-content: flex-end; idi. */
+    
+    /* YENİ STRATEJİ: */
+    padding-top: 30vh; /* Ekranın üstünden %30 boşluk bırak (Arka plandaki BLOG yazısını geçer) */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* İçeriği artık aşağı değil, yukarı (belirlediğimiz sınıra) yasla */
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+        .blog-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+            z-index: 1;
+            transition: transform 6s ease;
+        }
+
+        .slide.active .blog-bg-img {
+            transform: scale(1.05);
+        }
+
+        .blog-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.9) 50%, transparent 100%);
+            z-index: 2;
+        }
+
+        .blog-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+        }
+
+        .blog-content h2 {
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            margin-bottom: 30px;
+            line-height: 0.95;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .blog-content p {
+    font-size: 1.1rem; /* Eski değer muhtemelen 1.25rem idi, biraz küçülttük */
+    max-width: 1100px;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+    line-height: 1.6; /* Satır aralarını biraz kıstık */
+    font-weight: 300;
+}
+
+        .blog-link {
+            display: inline-block;
+            margin-top: 30px;
+            border-bottom: 2px solid #fff;
+            font-size: 1.1rem;
+            padding-bottom: 5px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .blog-link:hover {
+            color: #ccc;
+            border-color: #ccc;
+        }
+
+        /* MOBILE */
+        @media (max-width: 900px) {
+            header {
+                padding: 20px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .section-title,
+            #home h1,
+            .slide-info h2,
+            .blog-content h2,
+            .blog-header-static h2 {
+                font-size: 3rem !important;
+                letter-spacing: -2px;
+            }
+
+            #home {
+                padding: 60px 20px;
+            }
+
+            #home p {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            .text-block {
+                font-size: 1.2rem;
+            }
+
+            .service-row {
+                flex-direction: column !important;
+                gap: 40px;
+                margin-bottom: 100px;
+            }
+
+            .service-row:nth-child(even) .service-text {
+                text-align: left;
+            }
+
+            .service-img {
+                height: 350px;
+                width: 100%;
+            }
+
+            .service-text h3 {
+                font-size: 2.5rem;
+            }
+
+            .service-text p {
+                font-size: 1rem;
+            }
+
+            #exhibitions {
+                padding: 80px 20px;
+            }
+
+            .slide {
+                flex-direction: column !important;
+                padding: 20px;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .slide img.poster {
+                height: 50vh;
+                max-width: 90%;
+            }
+
+            .slide-info {
+                text-align: center !important;
+                max-width: 100%;
+            }
+
+            .slide-info h2 {
+                font-size: 3rem !important;
+            }
+
+            .slide-info p {
+                font-size: 1.3rem;
+            }
+
+            .blog-header-static {
+                padding: 80px 20px 0;
+            }
+
+            /* Blog Slide Ayarı - Hizalamayı tekrar eski haline (aşağıya) alıyoruz */
+#blog .slide {
+    padding: 0 60px 80px; /* Sağdan soldan boşluk, alttan da biraz boşluk */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* İçeriği en alta yasla */
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 150px; /* Üstten başlık payı bırakıyoruz (Garanti olsun diye) */
+}
+
+/* Metin Kutusu Ayarı - BURASI ÇOK ÖNEMLİ */
+.blog-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    
+    /* SİHİRLİ DOKUNUŞ: */
+    max-height: 60vh; /* Metin kutusu ekranın %60'ından daha uzun OLAMAZ. Böylece başlığa değmez. */
+    overflow-y: auto; /* Eğer metin %60'a sığmazsa, kutunun içinde kaydırma çubuğu çıkar. */
+    padding-right: 15px; /* Kaydırma çubuğu çıkarsa metin yapışmasın diye boşluk */
+}
+
+/* Kaydırma Çubuğu Tasarımı (Daha şık durması için) */
+.blog-content::-webkit-scrollbar {
+    width: 6px;
+}
+.blog-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+.blog-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+}
+.blog-content::-webkit-scrollbar-thumb:hover {
+    background: #fff;
+}
+
+            .nav-btn {
+                font-size: 3rem;
+                padding: 0 10px;
+            }
+        }
+    /* Blog Kısmındaki Okları Aşağı İndirme */
+#blog .nav-btn {
+    top: 57.1%; /* Normalde %50'dir (tam orta). Biz %57 yaparak biraz aşağı ittik. */
+}
+/* 1. Fontu sisteme tanıt */
+
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN MODAL -->
+    <div id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">✕</span>
+            <div class="modal-logo">
+    <img src="logo.png" alt="Mono Archive Logo">
+</div>
+            <h2>Hoş Geldin!</h2>
+            <form onsubmit="event.preventDefault(); alert('Giriş Başarılı');">
+                <div class="input-group">
+                    <label>Kullanıcı Adı</label>
+                    <input type="text" required>
+                </div>
+                <div class="input-group">
+                    <label>Şifre</label>
+                    <input type="password" required>
+                </div>
+                <div class="remember-me">
+                    <input type="checkbox" id="rem">
+                    <label for="rem" style="cursor:pointer; display:inline;">Beni hatırla</label>
+                </div>
+                <button type="submit" class="modal-btn">Giriş Yap</button>
+                <div class="forgot-password">Şifremi Unuttum</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header id="main-header">
+        <a href="#home" class="logo">
+    <img src="logo.png" alt="MONO ARCHIVE Logo">
+</a>
+        <nav>
+            <ul>
+                <li><a href="#about">Hakkımızda</a></li>
+                <li><a href="#services">Hizmetler</a></li>
+                <li><a href="#exhibitions">Sergiler</a></li>
+                <li><a href="#blog">Blog /Duyuru</a></li>
+            </ul>
+        </nav>
+        <button class="btn-login" onclick="toggleLogin()">Giriş Yap</button>
+    </header>
+
+    <!-- HOME -->
+    <section id="home">
+        <h1>MONO ARCHIVE</h1>
+        <p>Art & Design Museum</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="section-title">HAKKIMIZDA</h2>
+        <p class="text-block">
+            Mono Archive çağdaş sanat, fotoğraf ve görsel kültürü bir araya getiren müze ve sergi alanıdır. 
+            Sade ve az olanın gücüne inanarak özü temsil edenin gücüne odaklanır; sadelik, zamansızlık ve 
+            seçiciliği temel ilke olarak görür. Buradan hareketle gerekli olan üst düzey profesyonellik ve uzmanlığı sanatsal faaliyetlerinin her alanına entegre eder.
+        </p>
+        <p class="text-block">
+            Müzemizde sergilenen her sergi, özel ve bilinçli bir seçimin sonucu sizinle buluşur. Sergilerin 
+            amacının herkes tarafından anlaşılabilir olmasını, ziyaretçilerin ayrılırken fikir edinmiş olmalarını 
+            önemli görür. Buradan hareketle sunulan kaliteden ödün vermez; sürekli değişime açık, çok yönlü, aktif bir müze olarak faaliyet gösterir.
+        </p>
+        <a href="#exhibitions" class="btn-outline">Sergiler Hakkında Bilgi Al</a>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <h2 class="section-title">HİZMETLER</h2>
+        
+        <div class="service-row">
+            <div class="service-img">
+                <img src="fotogaleri.jpg" alt="Galeri">
+            </div>
+            <div class="service-text">
+                <h3>FOTOĞRAF GALERİSİ</h3>
+                <p>Ana sergilerin yanı sıra dönemsel olarak düzenlenen fotoğraf yarışmaları ve özel seçkilerle ile birbirinden yetenekli fotoğraf sanatçılarının seçkilerini bir araya getirir.</p>
+            </div>
+        </div>
+
+        <div class="service-row">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800" alt="Fuaye">
+            </div>
+            <div class="service-text">
+                <h3>FUAYE ALANI</h3>
+                <p>Fonksiyonel ve geniş yapısıyla fuaye alanı; sergi açılışları, davetler ve çeşitli organizasyonlar için son derece kullanışlı bir mekan alternatifi sunmaktadır.</p>
+            </div>
+        </div>
+
+        <div class="service-row">
+            <div class="service-img">
+                <img src="monocafe.jpg" alt="Cafe">
+            </div>
+            <div class="service-text">
+                <h3>MONO CAFE</h3>
+                <p>Uzman barista ekibi ve özenle hazırlanmış kahve çeşitleriyle müze ziyaretinize keyifli bir mola vermenize olanak sağlar.</p>
+            </div>
+        </div>
+
+        <div class="service-row">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800" alt="Kütüphane">
+            </div>
+            <div class="service-text">
+                <h3>KÜTÜPHANE</h3>
+                <p>Ziyaretinize kısa ve nitelikli bir ara vermek ya da çalışmak isteyenler için Mono Archive Kütüphanesi, sanat, tasarım, görsel kültür, vb. alanlarda kullanıcılara zengin bir kaynak sunar. Kütüphane hafta içi 09.00-20.00 arasında hizmet vermektedir.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXHIBITIONS -->
+    <section id="exhibitions">
+        <h2 class="section-title">SERGİLER</h2>
+        <div class="exhibition-slider" id="slider-exhibitions">
+            <button class="nav-btn prev" onclick="moveSlide('exhibitions', -1)">‹</button>
+            <button class="nav-btn next" onclick="moveSlide('exhibitions', 1)">›</button>
+            <div class="slide-container">
+                <div class="slide active">
+                    <img src="poster1-monoform.jpg" class="poster" alt="Monoform">
+                    <div class="slide-info">
+                        <h2>MONOFORM</h2>
+                        <p>Çağdaş Fotoğraf Sergisi</p>
+                        <span class="date">Mono Archive Galerisi<br>26.02.2026 - 26.03.2026</span>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="poster2-still.jpg" class="poster" alt="Still">
+                    <div class="slide-info">
+                        <h2>STILL</h2>
+                        <p>Bir Sergi.</p>
+                        <span class="date">Mono Archive Sergi Salonu<br>01.04.2026 - 01.05.2026</span>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="poster3-umbra.jpg" class="poster" alt="Umbra">
+                    <div class="slide-info">
+                        <h2>UMBRA</h2>
+                        <p>Görsel Sanatlar Sergisi</p>
+                        <span class="date">Mono Archive Sergi Salonu<br>04.08.2026 - 08.11.2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+        <div class="blog-header-static">
+            <h2>BLOG/DUYURU</h2>
+        </div>
+        
+        <div class="exhibition-slider" id="slider-blog">
+            <button class="nav-btn prev" onclick="moveSlide('blog', -1)">‹</button>
+            <button class="nav-btn next" onclick="moveSlide('blog', 1)">›</button>
+
+            <div class="slide-container">
+                <div class="slide active">
+                    <img src="anasayfa.jpg" class="blog-bg-img" alt="Blog BG">
+                    <div class="blog-overlay"></div>
+                    <div class="blog-content">
+                        <h2>Mono Archive Nedir?</h2>
+                        <p>Mono Archive, sadeliğin ve netliğin gücüne inanarak karmaşadan arınmış bir bakış açısı ile sanatı harmanlayan; çağdaş sanat, fotoğraf ve görsel kültürü bir araya getiren bir müze ve sergi alanıdır.</p>
+                        <p>Müze, tüm sanat severleri müze bünyesinde çalışan birbirinden yetenekli sanatçılar tarafından emekle hazırlanan sergiler, söyleşiler, etkinlikler ile bir araya getirerek anlamlı ve keyifli bir zaman geçirilmesine olanak sağlar. "Sanatı herkes için anlaşılır kılmak" misyonuyla yola çıkan Mono Archive, her etkinliğinde ziyaretçilerin bir fikirle ayrılmasını hedefler.</p>
+                        <p>Tüm bu sanatsal faaliyetlerin dışında ziyaretçilerinin bireysel işlerini tamamlayabileceği zengin kütüphanesi ve baristaların özenle hazırladığı lezzetli kahve çeşitleriyle de faaliyet vermektedir. Mono Archive yaşayan bir müzedir: süreli değişime açık, çok yönlü ve aktif bir müzedir.</p>
+                        <a href="#" class="blog-link">Detaylı Gör →</a>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="poster1-monoform.jpg" class="blog-bg-img" alt="Blog BG">
+                    <div class="blog-overlay"></div>
+                    <div class="blog-content">
+                        <h2>Monoform : Form Before Color</h2>
+                        <p>Monoform Sergisi, çağdaş fotoğrafçılığın renkten önce form ve kompozisyonla kurduğu ilişkiye odaklanan bir sergidir. İlk bakışta renge odaklanmadan fotoğrafın özüne inmeyi amaçlar. Görsel fazlalığı arka planda bırakarak izleyiciyi form ve sade kompozisyonun gücüne odaklanmaya davet eder.</p>
+                        <p>Mono Archive galerisinde 26 Şubat-26 Mart tarihleri arasında gerçekleştirilecek olan Monoform Fotoğraf Sergisi, düzenlenen bir yarışma sonucunda seçilen 50 fotoğraftan oluşacak. Bu sergi, yarışmaya katılan fotoğrafçıların "Renkten önce form." sloganını kendi tarzlarıyla yorumladıkları işlerden oluşacak.</p>
+                        <p>26 Şubat'tan itibaren ziyaret edilebilecek olan bu serginin açılışına seçkin fotoğrafçılar da katılacaktır. 26 Şubat'ta gerçekleşecek sergi açılışı hakkındaki bilgilere web sitemiz üzerinden giriş yaparak ulaşabilirsiniz.</p>
+                        <a href="#" class="blog-link">Detaylı Gör →</a>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="poster3-umbra.jpg" class="blog-bg-img" alt="Blog BG">
+                    <div class="blog-overlay"></div>
+                    <div class="blog-content">
+                        <h2>Umbra : The Language Of Shadow</h2>
+                        <p>Umbra, Latince kökenli bir kelimedir ve 'gölge' anlamına gelir: Işığın tamamen engellendiği noktada oluşan en koyu gölge alanını ifade eder. Görsel sanatlar ve fotoğrafçılık alanında ise bu kelime basitçe 'en koyu alan' anlamına gelmez; belirsizliği, sezgiyi ve gizemi ön plana çıkartır. Kısaca görünmeyeni göstermeye çalışır. Bu bir eksiklik değildir, görünmeyenin azaldığı yerde algı devreye girer. Böylece bu eserler sayesinde sanatçının hayal dünyasını ve görsel estetiğini görmüş oluruz.</p>
+                        <p>Günümüz görsel kültüründe artık çoğu şeyin net ve görünür olma çabası ile üretildiğini görürüz. Ancak 4 Ağustos'ta müzemizde açılacak olan Umbra: Gölgelerin Dili sergimizde bu netliğin bırakılarak tamamen sanatçının ve izleyicinin hayal gücüne bırakılan, sanatın derinliklerine yapacağınız bir yolculuk sizi bekliyor olacak.</p>
+                        <a href="#" class="blog-link">Detaylı Gör →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // HEADER SCROLL
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // MODAL
+        const modal = document.getElementById('login-modal');
+        const closeBtn = document.querySelector('.close-modal');
+
+        function toggleLogin() {
+            modal.classList.add('open');
+        }
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('open');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('open');
+            }
+        });
+
+        // SLIDER
+        function moveSlide(sliderID, direction) {
+            const container = document.getElementById('slider-' + sliderID);
+            const slides = container.querySelectorAll('.slide');
+            let activeIndex = 0;
+
+            slides.forEach((slide, index) => {
+                if (slide.classList.contains('active')) {
+                    activeIndex = index;
+                    slide.classList.remove('active');
+                }
+            });
+
+            let newIndex = activeIndex + direction;
+            if (newIndex >= slides.length) newIndex = 0;
+            if (newIndex < 0) newIndex = slides.length - 1;
+
+            slides[newIndex].classList.add('active');
+        }
+
+        // SMOOTH SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
